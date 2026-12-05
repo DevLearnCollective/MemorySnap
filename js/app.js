@@ -6,7 +6,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const App = {
   player: null,
   mode: 'levels', // 'levels' | 'free'
-  pendingAvatar: AVATARS[0].src,
+  pendingAvatar: AVATARS[0].id,
 };
 
 // ---------- Helpers ----------
@@ -21,6 +21,13 @@ function el(tag, props = {}, children = []) {
     else node.setAttribute(key, value);
   }
   for (const child of [].concat(children)) if (child != null) node.append(child);
+  return node;
+}
+
+function avatarEl(id, className = '') {
+  const avatar = findAvatar(id);
+  const node = el('span', { class: `avatar ${className}`.trim(), 'aria-hidden': 'true', text: avatar.char });
+  node.style.setProperty('--avatar-bg', avatar.bg);
   return node;
 }
 
@@ -86,7 +93,7 @@ function renderPlayers() {
         type: 'button', class: 'player-pick', 'aria-label': `Play as ${player.name}`,
         onclick: () => selectPlayer(player),
       }, [
-        el('img', { src: player.avatar, alt: '' }),
+        avatarEl(player.avatar),
         el('span', { class: 'player-name', text: player.name }),
         el('span', { class: 'player-meta', text: `Level ${Store.highestUnlocked(player)} · ★ ${Store.totalStars(player)}` }),
       ]),
@@ -126,19 +133,19 @@ function goToPlayers() {
 function renderAvatarPicker() {
   const picker = $('avatarPicker');
   picker.replaceChildren(...AVATARS.map(avatar => {
-    const selected = avatar.src === App.pendingAvatar;
+    const selected = avatar.id === App.pendingAvatar;
     return el('button', {
       type: 'button', role: 'radio', class: 'avatar-option', 'aria-checked': String(selected),
       'aria-label': avatar.name, tabindex: selected ? '0' : '-1',
-      onclick: () => { App.pendingAvatar = avatar.src; renderAvatarPicker(); picker.querySelector('[aria-checked="true"]').focus(); },
-    }, el('img', { src: avatar.src, alt: '' }));
+      onclick: () => { App.pendingAvatar = avatar.id; renderAvatarPicker(); picker.querySelector('[aria-checked="true"]').focus(); },
+    }, avatarEl(avatar.id));
   }));
 }
 
 function openNewPlayer() {
   $('playerName').value = '';
   $('formError').textContent = '';
-  App.pendingAvatar = AVATARS[Math.floor(Math.random() * AVATARS.length)].src;
+  App.pendingAvatar = AVATARS[Math.floor(Math.random() * AVATARS.length)].id;
   renderAvatarPicker();
   showScreen('newPlayerScreen');
   $('playerName').focus();
@@ -170,7 +177,8 @@ function selectPlayer(player) {
 
 function renderMenu() {
   const p = App.player;
-  $('menuAvatar').src = p.avatar;
+  $('menuAvatar').replaceWith(avatarEl(p.avatar, 'player-bar-avatar'));
+  document.querySelector('.player-bar .avatar').id = 'menuAvatar';
   $('menuName').textContent = p.name;
   const stars = Store.totalStars(p);
   $('menuStats').textContent = `Level ${Store.highestUnlocked(p)} of ${LEVELS.length} · ★ ${stars} of ${LEVELS.length * 3} stars`;

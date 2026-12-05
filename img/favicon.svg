@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="6" y="2" width="52" height="60" rx="9" fill="#2f2f2f" stroke="#fff" stroke-width="4"/>
+  <ellipse cx="32" cy="32" rx="30" ry="13" transform="rotate(-54 32 32)" fill="#fff" stroke="#e53935" stroke-width="3"/>
+  <text x="32" y="38" font-family="Arial, sans-serif" font-size="15" font-weight="bold" font-style="italic" fill="#e53935" text-anchor="middle" transform="rotate(-54 32 32)">SNAP!</text>
+</svg>

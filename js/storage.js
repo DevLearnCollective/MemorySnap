@@ -17,6 +17,8 @@ const Store = {
       this.importLegacyPlayers();
       this.save();
     }
+    // Convert any picture avatars saved before emoji avatars existed.
+    for (const player of this.data.players) player.avatar = resolveAvatar(player.avatar);
     return this.data;
   },
 
@@ -53,7 +55,7 @@ const Store = {
   newPlayer(name, avatar) {
     return {
       name,
-      avatar: AVATARS.some(a => a.src === avatar) ? avatar : AVATARS[0].src,
+      avatar: resolveAvatar(avatar),
       created: Date.now(),
       theme: 'colors',
       levels: {}, // { [levelNumber]: { stars, moves, time } }
@@ -111,9 +113,32 @@ const Store = {
   },
 };
 
+// Player avatars: emoji on a pastel circle (no image files).
 const AVATARS = [
-  ['img/apples.png', 'Apples'], ['img/banana.png', 'Bananas'], ['img/bean.png', 'Bean'],
-  ['img/caterpillar.png', 'Caterpillar'], ['img/chickenwing.png', 'Chicken Wing'], ['img/drum.png', 'Drum'],
-  ['img/honey.png', 'Honey'], ['img/house.png', 'House'], ['img/log.png', 'Log'],
-  ['img/pencil.png', 'Pencil'], ['img/sailboat.png', 'Sailboat'], ['img/scissors.png', 'Scissors'],
-].map(([src, name]) => ({ src, name }));
+  // The first 12 match the pictures from the original Memory Snap.
+  ['apple', 'Apple', '🍎', '#ffcdd2'], ['banana', 'Banana', '🍌', '#fff9c4'], ['sprout', 'Sprout', '🌱', '#dcedc8'],
+  ['caterpillar', 'Caterpillar', '🐛', '#c8e6c9'], ['drumstick', 'Drumstick', '🍗', '#ffe0b2'], ['drum', 'Drum', '🥁', '#ffccbc'],
+  ['honey', 'Honey', '🍯', '#ffecb3'], ['house', 'House', '🏠', '#bbdefb'], ['log', 'Log', '🪵', '#d7ccc8'],
+  ['pencil', 'Pencil', '✏️', '#fff59d'], ['sailboat', 'Sailboat', '⛵', '#b3e5fc'], ['scissors', 'Scissors', '✂️', '#e1bee7'],
+  ['rocket', 'Rocket', '🚀', '#c5cae9'], ['rainbow', 'Rainbow', '🌈', '#b2ebf2'], ['unicorn', 'Unicorn', '🦄', '#f8bbd0'],
+  ['dinosaur', 'Dinosaur', '🦖', '#c8e6c9'], ['robot', 'Robot', '🤖', '#cfd8dc'], ['star', 'Star', '⭐', '#fff9c4'],
+  ['soccer', 'Soccer Ball', '⚽', '#dcedc8'], ['guitar', 'Guitar', '🎸', '#ffe0b2'], ['crown', 'Crown', '👑', '#ffecb3'],
+  ['ghost', 'Ghost', '👻', '#e1bee7'], ['cactus', 'Cactus', '🌵', '#dcedc8'], ['whale', 'Whale', '🐳', '#b3e5fc'],
+].map(([id, name, char, bg]) => ({ id, name, char, bg }));
+
+// Image paths saved by the original game (and early Memory Snap 2 builds) -> emoji avatar id.
+const LEGACY_AVATARS = {
+  'img/apples.png': 'apple', 'img/banana.png': 'banana', 'img/bean.png': 'sprout',
+  'img/caterpillar.png': 'caterpillar', 'img/chickenwing.png': 'drumstick', 'img/drum.png': 'drum',
+  'img/honey.png': 'honey', 'img/house.png': 'house', 'img/log.png': 'log',
+  'img/pencil.png': 'pencil', 'img/sailboat.png': 'sailboat', 'img/scissors.png': 'scissors',
+};
+
+function resolveAvatar(value) {
+  if (AVATARS.some(a => a.id === value)) return value;
+  return LEGACY_AVATARS[value] || AVATARS[0].id;
+}
+
+function findAvatar(id) {
+  return AVATARS.find(a => a.id === id) || AVATARS[0];
+}

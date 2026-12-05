@@ -10,7 +10,7 @@ Memory Snap 2 builds on the original [Memory Snap](https://github.com/DevLearnCo
 - **Free Play difficulties:** Easy (8 cards), Medium (12), Hard (16), Expert (24) and Master (32), with a top-10 scoreboard for every theme and difficulty.
 - **Adventure mode:** 15 levels that start easy and get harder. Boards get bigger, the opening peek gets shorter and then disappears, and later levels add move limits and a countdown clock. Each level awards 1–3 stars and unlocks the next.
 - **Refined look:** the original mint-and-blue design with its "SNAP!" card backs, updated with smoother animations, sticker-style card art, confetti and a layout that works on phones and tablets.
-- **Kinder to young players:** a picture-grid avatar picker, names on cards (they can be turned off), friendly error messages and optional sound effects.
+- **Kinder to young players:** an emoji avatar picker, names on cards (they can be turned off), friendly error messages and optional sound effects.
 - **Accessible:** cards are real buttons, you can play with the keyboard (Tab and the arrow keys, then Enter or Space), screen readers announce matches, and the game respects your system's reduced-motion setting.
 - **Players carry over:** players and scores saved by the original Memory Snap in the same browser are imported automatically.
 
@@ -49,5 +49,5 @@ python3 -m http.server 8000
 
 ## Attributions
 
-Player avatar images: <a href="https://www.freepik.com/free-vector/sticker-set-mixed-daily-objects_26348429.htm">Image by brgfx</a> on Freepik.
+Animal, vegetable and avatar pictures are standard emoji drawn by your device's emoji font. Tree illustrations are original SVGs in `js/themes.js`.
 Font: [Fredoka](https://fonts.google.com/specimen/Fredoka) (SIL Open Font License).
